@@ -1,4 +1,4 @@
-We created four DART environments to closely match those MuJoCo environments from OpenAI Gym:
+We create four DART environments to closely match those MuJoCo environments from OpenAI Gym:
 
 * Cart-pole: The model used in DART is identical to the one in MuJoCo. 
 
