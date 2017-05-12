@@ -40,17 +40,17 @@ It's not surprising that both policies can transfer to the other environment suc
 
 ## Reacher:
 
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=YOUTUBE_VIDEO_ID_HERE
-" target="_blank"><img src="http://img.youtube.com/vi/YOUTUBE_VIDEO_ID_HERE/0.jpg" 
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=ical23VTWVc
+" target="_blank"><img src="http://img.youtube.com/vi/ical23VTWVc/0.jpg" 
 alt="DART" width="240" height="180" border="10" /></a>
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=YOUTUBE_VIDEO_ID_HERE
-" target="_blank"><img src="http://img.youtube.com/vi/YOUTUBE_VIDEO_ID_HERE/0.jpg" 
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=BkhSKqc8vSA
+" target="_blank"><img src="http://img.youtube.com/vi/BkhSKqc8vSA/0.jpg" 
 alt="MuJoCo" width="240" height="180" border="10" /></a>
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=YOUTUBE_VIDEO_ID_HERE
-" target="_blank"><img src="http://img.youtube.com/vi/YOUTUBE_VIDEO_ID_HERE/0.jpg" 
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=BLda94tUkp0
+" target="_blank"><img src="http://img.youtube.com/vi/BLda94tUkp0/0.jpg" 
 alt="DART->MuJoCo" width="240" height="180" border="10" /></a>
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=YOUTUBE_VIDEO_ID_HERE
-" target="_blank"><img src="http://img.youtube.com/vi/YOUTUBE_VIDEO_ID_HERE/0.jpg" 
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=gjRmdJU7CUw
+" target="_blank"><img src="http://img.youtube.com/vi/gjRmdJU7CUw/0.jpg" 
 alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
 
 Though there is no contact involved in this example, the armature parameter, unique to MuJoCo, is the main source of discrepancy between the two environments. Since the purpose of armature is to modify the mass matrix (making the diagonal more dominant) to increase stability, we add some damping and spring force at each joint to stabilize the reacher in DART. Due to these differences, neither policy is able to transfer to the other environment. 
