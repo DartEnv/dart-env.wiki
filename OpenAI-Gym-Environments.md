@@ -26,8 +26,8 @@ Given the various differences in DART and MuJoCo, we are curious about whether a
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=Zso7S5NwwmA
 " target="_blank"><img src="http://img.youtube.com/vi/Zso7S5NwwmA/0.jpg" 
 alt="DART" width="240" height="180" border="10" /></a>
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=https://youtu.be/Ki2rFAO-lfs
-" target="_blank"><img src="http://img.youtube.com/vi/https://youtu.be/Ki2rFAO-lfs/0.jpg" 
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=Ki2rFAO-lfs
+" target="_blank"><img src="http://img.youtube.com/vi/Ki2rFAO-lfs/0.jpg" 
 alt="MuJoCo" width="240" height="180" border="10" /></a>
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=Xfh-HHnfVmQ
 " target="_blank"><img src="http://img.youtube.com/vi/Xfh-HHnfVmQ/0.jpg" 
