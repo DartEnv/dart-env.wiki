@@ -13,7 +13,7 @@ This table compares the average and variance of the reward between DART and MuJo
 
 |           | DART (ave)      | DART (var)     | MuJoCo (ave)    | MuJoCo (var)    |
 |-----------|-----------------|----------------|-----------------|-----------------|
-| Cart-pole |                 |                |                 |                 |
+| Cart-pole | 1000            | 0              | 1000            | 0               |
 | Reacher   |                 |                |                 |                 |
 | Hopper    |                 |                |                 |                 |
 | 2D walker |                 |                |                 |                 |
