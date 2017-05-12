@@ -11,12 +11,12 @@ We create four DART environments to closely match those MuJoCo environments from
 
 This table compares the average and variance of the reward between DART and MuJoCo. We use TRPO provided by rllab to train all the examples below.
 
-|           | DART (ave)      | DART (var)     | MuJoCo (ave)    | MuJoCo (var)    |
+|           | DART (ave)      | DART (stdev)   | MuJoCo (ave)    | MuJoCo (stdev)  |
 |-----------|-----------------|----------------|-----------------|-----------------|
 | Cart-pole | 1000            | 0              | 1000            | 0               |
-| Reacher   |                 |                |                 |                 |
-| Hopper    |                 |                |                 |                 |
-| 2D walker |                 |                |                 |                 |
+| Reacher   | -4.52           | 3.33           | -5.45           | 1.70            |
+| Hopper    | 4,059.45        | 377.22         | 3,561.33        | 45.23           |
+| 2D walker | 3,396.02        | 165.86         | 3,665.94        | 341.27          |
 
 
 Given the various differences in DART and MuJoCo, we are curious about whether a policy trained in one environment created by a physics engine can be transferred to another environment. Below we show the results of policies trained in DART and tested on MuJoCo and vice versa.
