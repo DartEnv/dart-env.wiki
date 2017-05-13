@@ -84,3 +84,11 @@ alt="DART->MuJoCo" width="240" height="180" border="10" /></a>
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=GUkGdC8z3k4
 " target="_blank"><img src="http://img.youtube.com/vi/GUkGdC8z3k4/0.jpg" 
 alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
+
+## 2D-Walker with low ankle power:
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=gpxGozoVoDk
+" target="_blank"><img src="http://img.youtube.com/vi/gpxGozoVoDk/0.jpg" 
+alt="DART" width="240" height="180" border="10" /></a>
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=c0myv7_7vHQ
+" target="_blank"><img src="http://img.youtube.com/vi/c0myv7_7vHQ/0.jpg" 
+alt="DART->MuJoCo" width="240" height="180" border="10" /></a>
