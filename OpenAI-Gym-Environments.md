@@ -66,8 +66,8 @@ alt="MuJoCo" width="240" height="180" border="10" /></a>
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=8M3tPAS32Zo
 " target="_blank"><img src="http://img.youtube.com/vi/8M3tPAS32Zo/0.jpg" 
 alt="DART->MuJoCo" width="240" height="180" border="10" /></a>
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=YOUTUBE_VIDEO_ID_HERE
-" target="_blank"><img src="http://img.youtube.com/vi/YOUTUBE_VIDEO_ID_HERE/0.jpg" 
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=DYwbRzJKyrc
+" target="_blank"><img src="http://img.youtube.com/vi/DYwbRzJKyrc/0.jpg" 
 alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
 
 ## 2D-Walker:
