@@ -1,4 +1,4 @@
-We create four DART environments to closely match those MuJoCo environments from OpenAI Gym:
+We create four DART environments that closely match those MuJoCo environments from OpenAI Gym:
 
 * Cart-pole: The model used in DART is identical to the one in MuJoCo. 
 
@@ -8,14 +8,7 @@ We create four DART environments to closely match those MuJoCo environments from
 
 * 2D Walker: MuJoCo applies a small armature (0.01) to the joints of the 2D Walker, which has relatively small effect on the simulation result. 
 
-For each environment, we train five policies with different random seeds and picked the one highest reward for testing. This table shows the training parameters for the four tasks.
-
-|           | Total Iteration | Batch Size     | 
-|-----------|-----------------|----------------|
-| Cart-pole | 50              | 5000           |
-| Reacher   | 500             | 25000          |
-| Hopper    | 500             | 50000          |
-| 2D walker | 500             | 50000          |
+## Comparison of policy performance
 
 This table compares the average and variance of the reward between DART and MuJoCo. We use TRPO provided by rllab to train all the examples below.
 
@@ -27,43 +20,64 @@ This table compares the average and variance of the reward between DART and MuJo
 | 2D walker | 3,396.02        | 165.86         | 3,665.94        | 341.27          |
 
 
+For each environment, we train five policies with different random seeds and picked the one highest reward for testing. This table shows the training parameters for the four tasks.
+
+|           | Total Iteration | Batch Size     | 
+|-----------|-----------------|----------------|
+| Cart-pole | 50              | 5000           |
+| Reacher   | 500             | 25000          |
+| Hopper    | 500             | 50000          |
+| 2D walker | 500             | 50000          |
+
+
+## Policy transfer across physics engines
+
 Given the various differences in DART and MuJoCo, we are curious about whether a policy trained in one environment created by a physics engine can be transferred to another environment. Below we show the results of policies trained in DART and tested on MuJoCo and vice versa.
 
-## Cart-pole:
+### Cart-pole:
+Here is a policy trained on DART (left) and tested on MuJoCo (right):
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=Zso7S5NwwmA
 " target="_blank"><img src="http://img.youtube.com/vi/Zso7S5NwwmA/0.jpg" 
 alt="DART" width="240" height="180" border="10" /></a>
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=Ki2rFAO-lfs
-" target="_blank"><img src="http://img.youtube.com/vi/Ki2rFAO-lfs/0.jpg" 
-alt="MuJoCo" width="240" height="180" border="10" /></a>
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=Xfh-HHnfVmQ
 " target="_blank"><img src="http://img.youtube.com/vi/Xfh-HHnfVmQ/0.jpg" 
 alt="DART->MuJoCo" width="240" height="180" border="10" /></a>
+
+And here is the opposite transfer: a policy trained on MuJoCo (left) but tested on DART (right):
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=Ki2rFAO-lfs
+" target="_blank"><img src="http://img.youtube.com/vi/Ki2rFAO-lfs/0.jpg" 
+alt="MuJoCo" width="240" height="180" border="10" /></a>
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=Hx_ZRVUNn1k
 " target="_blank"><img src="http://img.youtube.com/vi/Hx_ZRVUNn1k/0.jpg" 
 alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
 
 It's not surprising that both policies can transfer to the other environment successfully because this example does not involve constraint solving, which causes the main discrepancy between DART and MuJoCo.
 
-## Reacher:
+### Reacher:
+
+A DART policy (left) tested on MuJoCo (right):
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=ical23VTWVc
 " target="_blank"><img src="http://img.youtube.com/vi/ical23VTWVc/0.jpg" 
 alt="DART" width="240" height="180" border="10" /></a>
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=BkhSKqc8vSA
-" target="_blank"><img src="http://img.youtube.com/vi/BkhSKqc8vSA/0.jpg" 
-alt="MuJoCo" width="240" height="180" border="10" /></a>
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=BLda94tUkp0
 " target="_blank"><img src="http://img.youtube.com/vi/BLda94tUkp0/0.jpg" 
 alt="DART->MuJoCo" width="240" height="180" border="10" /></a>
+
+A MuJoCo policy (left) tested on DART (right):
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=BkhSKqc8vSA
+" target="_blank"><img src="http://img.youtube.com/vi/BkhSKqc8vSA/0.jpg" 
+alt="MuJoCo" width="240" height="180" border="10" /></a>
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=gjRmdJU7CUw
 " target="_blank"><img src="http://img.youtube.com/vi/gjRmdJU7CUw/0.jpg" 
 alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
 
 Though there is no contact involved in this example, the armature parameter, unique to MuJoCo, is the main source of discrepancy between the two environments. Since the purpose of armature is to modify the mass matrix (making the diagonal more dominant) to increase stability, we add some damping and spring force at each joint to stabilize the reacher in DART. Due to these differences, neither policy is able to transfer to the other environment. 
 
-## Hopper:
+### Hopper:
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=yR2Jyak8Zm8
 " target="_blank"><img src="http://img.youtube.com/vi/yR2Jyak8Zm8/0.jpg" 
@@ -80,7 +94,7 @@ alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
 
 The main source of discrepancy in the Hopper environment lies in the contact model used in Dart and Mujoco. It turns out that contact model is critical for a policy trained for hopping motion and neither of the trained policy can be transferred to the other environment.
 
-## 2D-Walker:
+### 2D-Walker:
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=Ebjv9lfSK6g
 " target="_blank"><img src="http://img.youtube.com/vi/Ebjv9lfSK6g/0.jpg" 
@@ -97,7 +111,7 @@ alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
 
 From our experiments, we didn't obtain a walking controller. Instead, the 2d Walker tries to move forward by hopping with both legs. Similar to the Hopper environment, the policy doesn't transfer between the two simulators.
 
-## 2D-Walker with low ankle strength:
+### 2D-Walker with low ankle strength:
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=gpxGozoVoDk
 " target="_blank"><img src="http://img.youtube.com/vi/gpxGozoVoDk/0.jpg" 
 alt="DART" width="240" height="180" border="10" /></a>
