@@ -63,8 +63,8 @@ alt="DART" width="240" height="180" border="10" /></a>
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=W5xh-rsDayg
 " target="_blank"><img src="http://img.youtube.com/vi/W5xh-rsDayg/0.jpg" 
 alt="MuJoCo" width="240" height="180" border="10" /></a>
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=8M3tPAS32Zo
-" target="_blank"><img src="http://img.youtube.com/vi/8M3tPAS32Zo/0.jpg" 
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=TjSDpL6At4A
+" target="_blank"><img src="http://img.youtube.com/vi/TjSDpL6At4A/0.jpg" 
 alt="DART->MuJoCo" width="240" height="180" border="10" /></a>
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=DYwbRzJKyrc
 " target="_blank"><img src="http://img.youtube.com/vi/DYwbRzJKyrc/0.jpg" 
