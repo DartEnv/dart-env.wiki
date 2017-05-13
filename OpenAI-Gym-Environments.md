@@ -6,7 +6,7 @@ We create four DART environments to closely match those MuJoCo environments from
 
 * Reacher: MuJoCo applies nonzero armature to the joints of the reacher as well. When setting the armature to zero, MuJoCo exhibits unstable behaviors. To match the effect of joint armature, we add joint stiffness and damping in DART.
 
-* 2D Walker: 
+* 2D Walker: MuJoCo applies a small armature (0.01) to the joints of the 2D Walker, which has relatively small effect on the simulation result. 
 
 For each environment, we train five policies with different random seeds and picked the one highest reward for testing. This table shows the training parameters for the four tasks.
 
@@ -95,12 +95,14 @@ alt="DART->MuJoCo" width="240" height="180" border="10" /></a>
 " target="_blank"><img src="http://img.youtube.com/vi/GUkGdC8z3k4/0.jpg" 
 alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
 
+From our experiments, we didn't obtain a walking controller. Instead, the 2d Walker tries to move forward by hopping with both legs. Similar to the Hopper environment, the policy doesn't transfer between the two simulators.
 
-
-## 2D-Walker with low ankle power:
+## 2D-Walker with low ankle strength:
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=gpxGozoVoDk
 " target="_blank"><img src="http://img.youtube.com/vi/gpxGozoVoDk/0.jpg" 
 alt="DART" width="240" height="180" border="10" /></a>
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=c0myv7_7vHQ
 " target="_blank"><img src="http://img.youtube.com/vi/c0myv7_7vHQ/0.jpg" 
 alt="DART->MuJoCo" width="240" height="180" border="10" /></a>
+
+We found that by lowering the strength of the ankle joint, it is more likely to obtain a policy for the 2d Walker environment that achieves walking/running motion. We trained one such policy in Dart and it can be succesfully transferred to MuJoCo environment with the ankle strength modified accordingly.
