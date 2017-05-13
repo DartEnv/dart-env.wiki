@@ -118,29 +118,34 @@ alt="MuJoCo" width="240" height="180" border="10" /></a>
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=gjRmdJU7CUw
 " target="_blank"><img src="http://img.youtube.com/vi/gjRmdJU7CUw/0.jpg" 
 alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
+
 ### 2D-Walker:
+
+A DART policy (left) tested on MuJoCo (right):
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=Ebjv9lfSK6g
 " target="_blank"><img src="http://img.youtube.com/vi/Ebjv9lfSK6g/0.jpg" 
 alt="DART" width="240" height="180" border="10" /></a>
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=QiLcR7DRVCk
-" target="_blank"><img src="http://img.youtube.com/vi/QiLcR7DRVCk/0.jpg" 
-alt="MuJoCo" width="240" height="180" border="10" /></a>
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=fALG94HCH_Q
 " target="_blank"><img src="http://img.youtube.com/vi/fALG94HCH_Q/0.jpg" 
 alt="DART->MuJoCo" width="240" height="180" border="10" /></a>
+
+A MuJoCo policy (left) tested on DART (right):
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=QiLcR7DRVCk
+" target="_blank"><img src="http://img.youtube.com/vi/QiLcR7DRVCk/0.jpg" 
+alt="MuJoCo" width="240" height="180" border="10" /></a>
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=GUkGdC8z3k4
 " target="_blank"><img src="http://img.youtube.com/vi/GUkGdC8z3k4/0.jpg" 
 alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
 
-From our experiments, we didn't obtain a walking controller. Instead, the 2d Walker tries to move forward by hopping with both legs. Similar to the Hopper environment, the policy doesn't transfer between the two simulators.
+The policies in both environment learn to "walk" primarily using the ankles. The resulting motions do not resemble human walk. Similar to the hopper example, the differences in contact modeling are likely to be the culprit of failure in policy transfer. 
 
-### 2D-Walker with low ankle strength:
+What if we don't allow the policy to use large ankle torques? By simply lowering the strength of the ankle joints, we can learn a policy that "walks" instead of "hops". More interestingly, this policy we train on DART can now transfer to MuJoCo successfully!
+
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=gpxGozoVoDk
 " target="_blank"><img src="http://img.youtube.com/vi/gpxGozoVoDk/0.jpg" 
 alt="DART" width="240" height="180" border="10" /></a>
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=c0myv7_7vHQ
 " target="_blank"><img src="http://img.youtube.com/vi/c0myv7_7vHQ/0.jpg" 
 alt="DART->MuJoCo" width="240" height="180" border="10" /></a>
-
-We found that by lowering the strength of the ankle joint, it is more likely to obtain a policy for the 2d Walker environment that achieves walking/running motion. We trained one such policy in Dart and it can be succesfully transferred to MuJoCo environment with the ankle strength modified accordingly.
