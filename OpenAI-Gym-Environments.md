@@ -8,6 +8,14 @@ We create four DART environments to closely match those MuJoCo environments from
 
 * 2D Walker: 
 
+For each environment, we train five policies with different random seeds and picked the one highest reward for testing. This table shows the training parameters for the four tasks.
+
+|           | Total Iteration | Batch Size     | 
+|-----------|-----------------|----------------|
+| Cart-pole | 50              | 5000           |
+| Reacher   | 500             | 25000          |
+| Hopper    | 500             | 50000          |
+| 2D walker | 500             | 50000          |
 
 This table compares the average and variance of the reward between DART and MuJoCo. We use TRPO provided by rllab to train all the examples below.
 
@@ -70,7 +78,7 @@ alt="DART->MuJoCo" width="240" height="180" border="10" /></a>
 " target="_blank"><img src="http://img.youtube.com/vi/DYwbRzJKyrc/0.jpg" 
 alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
 
-The main source of discrepancy in the Hopper environment lies in the contact model used in Dart and Mujoco. 
+The main source of discrepancy in the Hopper environment lies in the contact model used in Dart and Mujoco. It turns out that contact model is critical for a policy trained for hopping motion and neither of the trained policy can be transferred to the other environment.
 
 ## 2D-Walker:
 
@@ -86,6 +94,8 @@ alt="DART->MuJoCo" width="240" height="180" border="10" /></a>
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=GUkGdC8z3k4
 " target="_blank"><img src="http://img.youtube.com/vi/GUkGdC8z3k4/0.jpg" 
 alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
+
+
 
 ## 2D-Walker with low ankle power:
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=gpxGozoVoDk
