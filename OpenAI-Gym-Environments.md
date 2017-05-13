@@ -79,15 +79,20 @@ Though there is no contact involved in this example, the armature parameter, uni
 
 ### Hopper:
 
+A DART policy (left) tested on MuJoCo (right):
+
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=yR2Jyak8Zm8
 " target="_blank"><img src="http://img.youtube.com/vi/yR2Jyak8Zm8/0.jpg" 
 alt="DART" width="240" height="180" border="10" /></a>
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=W5xh-rsDayg
-" target="_blank"><img src="http://img.youtube.com/vi/W5xh-rsDayg/0.jpg" 
-alt="MuJoCo" width="240" height="180" border="10" /></a>
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=TjSDpL6At4A
 " target="_blank"><img src="http://img.youtube.com/vi/TjSDpL6At4A/0.jpg" 
 alt="DART->MuJoCo" width="240" height="180" border="10" /></a>
+
+A MuJoCo policy (left) tested on DART (right):
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=W5xh-rsDayg
+" target="_blank"><img src="http://img.youtube.com/vi/W5xh-rsDayg/0.jpg" 
+alt="MuJoCo" width="240" height="180" border="10" /></a>
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=DYwbRzJKyrc
 " target="_blank"><img src="http://img.youtube.com/vi/DYwbRzJKyrc/0.jpg" 
 alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
