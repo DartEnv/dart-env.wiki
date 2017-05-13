@@ -70,6 +70,8 @@ alt="DART->MuJoCo" width="240" height="180" border="10" /></a>
 " target="_blank"><img src="http://img.youtube.com/vi/DYwbRzJKyrc/0.jpg" 
 alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
 
+The main source of discrepancy in the Hopper environment lies in the contact model used in Dart and Mujoco. 
+
 ## 2D-Walker:
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=Ebjv9lfSK6g
