@@ -55,6 +55,28 @@ alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
 
 It's not surprising that both policies can transfer to the other environment successfully because this example does not involve constraint solving, which causes the main discrepancy between DART and MuJoCo.
 
+### Hopper:
+
+A DART policy (left) tested on MuJoCo (right):
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=yR2Jyak8Zm8
+" target="_blank"><img src="http://img.youtube.com/vi/yR2Jyak8Zm8/0.jpg" 
+alt="DART" width="240" height="180" border="10" /></a>
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=TjSDpL6At4A
+" target="_blank"><img src="http://img.youtube.com/vi/TjSDpL6At4A/0.jpg" 
+alt="DART->MuJoCo" width="240" height="180" border="10" /></a>
+
+A MuJoCo policy (left) tested on DART (right):
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=W5xh-rsDayg
+" target="_blank"><img src="http://img.youtube.com/vi/W5xh-rsDayg/0.jpg" 
+alt="MuJoCo" width="240" height="180" border="10" /></a>
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=DYwbRzJKyrc
+" target="_blank"><img src="http://img.youtube.com/vi/DYwbRzJKyrc/0.jpg" 
+alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
+
+As shown in the videos, neither policy can transfer successfully to the other environment. We believe that this is due to the differences in contact modeling between DART and MuJoCo. 
+
 ### Reacher:
 
 A DART policy (left) tested on MuJoCo (right):
@@ -77,28 +99,25 @@ alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
 
 Though there is no contact involved in this example, the armature parameter, unique to MuJoCo, is the main source of discrepancy between the two environments. Since the purpose of armature is to modify the mass matrix (making the diagonal more dominant) to increase stability, we add some damping and spring force at each joint to stabilize the reacher in DART. Due to these differences, neither policy is able to transfer to the other environment. 
 
-### Hopper:
+To test the transferability in a better matched environment, we create a 3D reacher environment where the arm is heavier and the horizon is longer. As such, this 3D reacher can move stably in MuJoCo environment without the need of armature parameters. Here is the comparison:
 
 A DART policy (left) tested on MuJoCo (right):
 
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=yR2Jyak8Zm8
-" target="_blank"><img src="http://img.youtube.com/vi/yR2Jyak8Zm8/0.jpg" 
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=ical23VTWVc
+" target="_blank"><img src="http://img.youtube.com/vi/ical23VTWVc/0.jpg" 
 alt="DART" width="240" height="180" border="10" /></a>
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=TjSDpL6At4A
-" target="_blank"><img src="http://img.youtube.com/vi/TjSDpL6At4A/0.jpg" 
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=BLda94tUkp0
+" target="_blank"><img src="http://img.youtube.com/vi/BLda94tUkp0/0.jpg" 
 alt="DART->MuJoCo" width="240" height="180" border="10" /></a>
 
 A MuJoCo policy (left) tested on DART (right):
 
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=W5xh-rsDayg
-" target="_blank"><img src="http://img.youtube.com/vi/W5xh-rsDayg/0.jpg" 
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=BkhSKqc8vSA
+" target="_blank"><img src="http://img.youtube.com/vi/BkhSKqc8vSA/0.jpg" 
 alt="MuJoCo" width="240" height="180" border="10" /></a>
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=DYwbRzJKyrc
-" target="_blank"><img src="http://img.youtube.com/vi/DYwbRzJKyrc/0.jpg" 
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=gjRmdJU7CUw
+" target="_blank"><img src="http://img.youtube.com/vi/gjRmdJU7CUw/0.jpg" 
 alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
-
-The main source of discrepancy in the Hopper environment lies in the contact model used in Dart and Mujoco. It turns out that contact model is critical for a policy trained for hopping motion and neither of the trained policy can be transferred to the other environment.
-
 ### 2D-Walker:
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=Ebjv9lfSK6g
