@@ -141,7 +141,7 @@ alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
 
 The policies in both environments learned to "walk" primarily using the ankles. Similar to the hopper example, the differences in contact modeling are likely to be the culprit of the failure in policy transfer. 
 
-What if we don't allow the policy to use large ankle torques? By simply lowering the strength of the ankle joints, we were able to learn a policy that "walks" instead of "hops". More interestingly, this policy we trained on DART can now transfer to MuJoCo successfully!
+So what if we don't allow the policy to use large ankle torques? By simply lowering the strength of the ankle joints, we were able to learn a policy that "walks" instead of "hops". More interestingly, this policy we trained on DART can now transfer to MuJoCo successfully! This result seems to be consistent with our intuition that walking is a more robust form of locomotion than hopping. 
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=gpxGozoVoDk
 " target="_blank"><img src="http://img.youtube.com/vi/gpxGozoVoDk/0.jpg" 
