@@ -112,11 +112,11 @@ alt="DART->MuJoCo" width="240" height="180" border="10" /></a>
 
 A MuJoCo policy (left) tested on DART (right):
 
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=mh80scb4z2s
+" target="_blank"><img src="http://img.youtube.com/vi/mh80scb4z2s/0.jpg" 
+alt="MuJoCo" width="240" height="180" border="10" /></a>
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=cmbuwf9Ydys
 " target="_blank"><img src="http://img.youtube.com/vi/cmbuwf9Ydys/0.jpg" 
-alt="MuJoCo" width="240" height="180" border="10" /></a>
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=gjRmdJU7CUw
-" target="_blank"><img src="http://img.youtube.com/vi/gjRmdJU7CUw/0.jpg" 
 alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
 
 ### 2D-Walker:
