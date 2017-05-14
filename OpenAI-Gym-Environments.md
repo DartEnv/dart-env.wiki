@@ -1,4 +1,4 @@
-We create four DART environments that closely match those MuJoCo environments from OpenAI Gym:
+We created four DART environments that closely match those MuJoCo environments from OpenAI Gym:
 
 * Cart-pole: The model used in DART is identical to the one in MuJoCo. 
 
@@ -10,13 +10,13 @@ We create four DART environments that closely match those MuJoCo environments fr
 
 ## Comparison of policy performance
 
-This table compares the average and variance of the reward between DART and MuJoCo. We use TRPO provided by rllab to train all the examples below.
+This table compares the average and variance of the reward between DART and MuJoCo. We used TRPO [Schulman et al](https://arxiv.org/abs/1502.05477) provided by [rllab](https://rllab.readthedocs.io/en/latest/) to train all the examples below.
 
 |           | DART (ave)      | DART (stdev)   | MuJoCo (ave)    | MuJoCo (stdev)  |
 |-----------|-----------------|----------------|-----------------|-----------------|
 | Cart-pole | 1000            | 0              | 1000            | 0               |
-| Reacher   | -4.52           | 3.33           | -5.45           | 1.70            |
 | Hopper    | 4,059.45        | 377.22         | 3,561.33        | 45.23           |
+| Reacher   | -4.52           | 3.33           | -5.45           | 1.70            |
 | 2D walker | 3,396.02        | 165.86         | 3,665.94        | 341.27          |
 
 
@@ -25,8 +25,8 @@ For each environment, we train five policies with different random seeds and pic
 |           | Total Iteration | Batch Size     | 
 |-----------|-----------------|----------------|
 | Cart-pole | 50              | 5000           |
-| Reacher   | 500             | 25000          |
 | Hopper    | 500             | 50000          |
+| Reacher   | 500             | 25000          |
 | 2D walker | 500             | 50000          |
 
 
@@ -97,9 +97,9 @@ alt="MuJoCo" width="240" height="180" border="10" /></a>
 " target="_blank"><img src="http://img.youtube.com/vi/gjRmdJU7CUw/0.jpg" 
 alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
 
-Though there is no contact involved in this example, the armature parameter, unique to MuJoCo, is the main source of discrepancy between the two environments. Since the purpose of armature is to modify the mass matrix (making the diagonal more dominant) to increase stability, we add some damping and spring force at each joint to stabilize the reacher in DART. Due to these differences, neither policy is able to transfer to the other environment. 
+Though there is no contact involved in this example, the armature parameter, unique to MuJoCo, is the main source of discrepancy between the two environments. Since the purpose of armature is to modify the mass matrix (making the diagonal more dominant) to increase stability, we added some damping and spring force at each joint to stabilize the reacher in DART. Due to these differences, neither policy is able to transfer to the other environment. 
 
-To test the transferability in a better matched environment, we create a 3D reacher environment where the arm is heavier and the horizon is longer. As such, this 3D reacher can move stably in MuJoCo environment without the need of armature parameters. Here is the comparison:
+To test the transferability in a better matched environment, we created a 3D reacher environment where the arm is heavier and the horizon is longer. As such, this 3D reacher can move stably in MuJoCo environment without the need of armature parameters. Here is the comparison:
 
 A DART policy (left) tested on MuJoCo (right):
 
@@ -139,9 +139,9 @@ alt="MuJoCo" width="240" height="180" border="10" /></a>
 " target="_blank"><img src="http://img.youtube.com/vi/GUkGdC8z3k4/0.jpg" 
 alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
 
-The policies in both environment learn to "walk" primarily using the ankles. The resulting motions do not resemble human walk. Similar to the hopper example, the differences in contact modeling are likely to be the culprit of failure in policy transfer. 
+The policies in both environments learned to "walk" primarily using the ankles. Similar to the hopper example, the differences in contact modeling are likely to be the culprit of the failure in policy transfer. 
 
-What if we don't allow the policy to use large ankle torques? By simply lowering the strength of the ankle joints, we can learn a policy that "walks" instead of "hops". More interestingly, this policy we train on DART can now transfer to MuJoCo successfully!
+What if we don't allow the policy to use large ankle torques? By simply lowering the strength of the ankle joints, we were able to learn a policy that "walks" instead of "hops". More interestingly, this policy we trained on DART can now transfer to MuJoCo successfully!
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=gpxGozoVoDk
 " target="_blank"><img src="http://img.youtube.com/vi/gpxGozoVoDk/0.jpg" 
