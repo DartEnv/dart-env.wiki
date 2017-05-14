@@ -4,9 +4,9 @@ We created four DART environments that closely match those MuJoCo environments f
 
 * Hopper: MuJoCo has a unique parameter called "armature" which is applies to the joints of the hopper. When comparing to DART, we set the armature value to zero. 
 
-* Reacher: MuJoCo applies nonzero armature to the joints of the reacher as well. When setting the armature to zero, MuJoCo exhibits unstable behaviors. To match the effect of joint armature, we add joint stiffness and damping in DART.
+* Reacher: MuJoCo applies nonzero armature to the joints of the reacher as well. When setting the armature to zero, MuJoCo exhibits unstable behaviors. To match the effect of joint armature, we added joint stiffness and damping in DART.
 
-* 2D Walker: MuJoCo applies a small armature (0.01) to the joints of the 2D Walker, which has relatively small effect on the simulation result. In DART we create the same model, but ignores the armature parameter.
+* 2D Walker: MuJoCo applies a small armature (0.01) to the joints of the 2D Walker, which has relatively small effect on the simulation result. In DART we created the same model, but ignored the armature parameter.
 
 ## Comparison of policy performance
 
