@@ -149,3 +149,6 @@ alt="DART" width="240" height="180" border="10" /></a>
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=c0myv7_7vHQ
 " target="_blank"><img src="http://img.youtube.com/vi/c0myv7_7vHQ/0.jpg" 
 alt="DART->MuJoCo" width="240" height="180" border="10" /></a>
+
+## Conclusion
+In conclusion, there is no surprise in the results of the experiments described above. When the task does not involve constraint solving or joint armature, DART and MuJoCo achieve the same results in terms of policy learning. For contact-rich tasks like the hopper and the walker, we were not able to learn policies robust enough to succeed in a different environments using TRPO. We conclude that, first, DART is a reasonable alternative physics engine to MuJoCo, and second, it is possible to learn a policy that is transferrable between two different physics engines. For researchers interested in transferring a policy from simulation to the real world, we hope that DART provides a good testbed toward closing the "reality gap".
