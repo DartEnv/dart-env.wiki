@@ -157,8 +157,8 @@ A MuJoCo policy (left) tested on DART (right):
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=QiLcR7DRVCk
 " target="_blank"><img src="http://img.youtube.com/vi/QiLcR7DRVCk/0.jpg" 
 alt="MuJoCo" width="240" height="180" border="10" /></a>
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=GUkGdC8z3k4
-" target="_blank"><img src="http://img.youtube.com/vi/GUkGdC8z3k4/0.jpg" 
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=iI7A0N3ov0U
+" target="_blank"><img src="http://img.youtube.com/vi/iI7A0N3ov0U/0.jpg" 
 alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
 
 ## Conclusion
