@@ -2,15 +2,15 @@ We created four DART environments that closely match those MuJoCo environments f
 
 * Cart-pole: The model used in DART is identical to the one in MuJoCo. 
 
-* Hopper: MuJoCo has a unique parameter called "armature" which is applies to the joints of the hopper. When comparing to DART, we set the armature value to zero. 
+* Hopper: MuJoCo has a unique parameter called "armature" which is applies to the joints of the hopper. When comparing to DART, we set the armature of MuJoCo Hopper to zero. 
 
-* Reacher: MuJoCo applies nonzero armature to the joints of the reacher as well. When setting the armature to zero, MuJoCo exhibits unstable behaviors. To match the effect of joint armature, we added joint stiffness and damping in DART.
+* Reacher: The joints of original reacher model in MuJoCo have nonzero armature as well. When setting the armature to zero, MuJoCo exhibits unstable behaviors. To match the effect of joint armature, we added joint stiffness and damping in DART.
 
-* 2D Walker: MuJoCo applies a small armature (0.01) to the joints of the 2D Walker, which has relatively small effect on the simulation result. In DART we created the same model, but ignored the armature parameter.
+* 2D Walker: The armature value for the 2D Walker in MuJoCo is small (0.01) and has relatively small effect on the results. We ignored this parameter and created an otherwise identical model in DART.
 
 ## Comparison of policy performance
 
-This table compares the average and variance of the reward between DART and MuJoCo. We used TRPO [Schulman et al](https://arxiv.org/abs/1502.05477) provided by [rllab](https://rllab.readthedocs.io/en/latest/) to train all the examples below.
+This table compares the average and variance of the reward (over 10 trials) between DART and MuJoCo. We used TRPO [[Schulman et al](https://arxiv.org/abs/1502.05477)] provided by [rllab](https://rllab.readthedocs.io/en/latest/) to train all the examples below.
 
 |           | DART (ave)      | DART (stdev)   | MuJoCo (ave)    | MuJoCo (stdev)  |
 |-----------|-----------------|----------------|-----------------|-----------------|
@@ -20,9 +20,9 @@ This table compares the average and variance of the reward between DART and MuJo
 | 2D walker | 3,396.02        | 165.86         | 3,665.94        | 341.27          |
 
 
-For each environment, we train five policies with different random seeds and picked the one highest reward for testing. This table shows the training parameters for the four tasks.
+For each environment, we trained five policies with different random seeds and picked the one with the highest reward for testing. This table shows the training parameters for the four tasks.
 
-|           | Total Iteration | Batch Size     | 
+|           | # of Iterations | Batch Size     | 
 |-----------|-----------------|----------------|
 | Cart-pole | 50              | 5000           |
 | Hopper    | 500             | 50000          |
@@ -32,7 +32,7 @@ For each environment, we train five policies with different random seeds and pic
 
 ## Policy transfer across physics engines
 
-Given the various differences in DART and MuJoCo, we are curious about whether a policy trained in one environment created by a physics engine can be transferred to another environment. Below we show the results of policies trained in DART and tested on MuJoCo and vice versa.
+Given the various differences in DART and MuJoCo, we are curious about whether a policy trained in one environment can be transferred to another environment. Below we show the results of policies trained in DART and tested on MuJoCo and vice versa.
 
 ### Cart-pole:
 Here is a policy trained on DART (left) and tested on MuJoCo (right):
@@ -97,7 +97,7 @@ alt="MuJoCo" width="240" height="180" border="10" /></a>
 " target="_blank"><img src="http://img.youtube.com/vi/gjRmdJU7CUw/0.jpg" 
 alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
 
-Though there is no contact involved in this example, the armature parameter, unique to MuJoCo, is the main source of discrepancy between the two environments. Since the purpose of armature is to modify the mass matrix (making the diagonal more dominant) to increase stability, we added some damping and spring force at each joint to stabilize the reacher in DART. Due to these differences, neither policy is able to transfer to the other environment. 
+Though there is no contact involved in this example, the armature parameter is the main source of discrepancy between the two environments. Since the purpose of armature is to modify the mass matrix (making the diagonal more dominant) to increase stability, we added some damping and spring force at each joint to stabilize the reacher in DART. Due to these differences, neither policy is able to transfer to the other environment. 
 
 To test the transferability in a better matched environment, we created a 3D reacher environment where the arm is heavier and the horizon is longer. As such, this 3D reacher can move stably in MuJoCo environment without the need of armature parameters. The comparison below shows that both policies can succeed in different environments.
 
