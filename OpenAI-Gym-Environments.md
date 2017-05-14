@@ -145,8 +145,8 @@ So what if we tune the training regime to encourage a 'walking' policy? By simpl
 
 A DART policy (left) tested on MuJoCo (right):
 
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=Ebjv9lfSK6g
-" target="_blank"><img src="http://img.youtube.com/vi/Ebjv9lfSK6g/0.jpg" 
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=n71eniMZLrE
+" target="_blank"><img src="http://img.youtube.com/vi/n71eniMZLrE/0.jpg" 
 alt="DART" width="240" height="180" border="10" /></a>
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=JN6m7OFugQc
 " target="_blank"><img src="http://img.youtube.com/vi/JN6m7OFugQc/0.jpg" 
@@ -154,11 +154,11 @@ alt="DART->MuJoCo" width="240" height="180" border="10" /></a>
 
 A MuJoCo policy (left) tested on DART (right):
 
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=QiLcR7DRVCk
-" target="_blank"><img src="http://img.youtube.com/vi/QiLcR7DRVCk/0.jpg" 
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=mmCNiFiSafk
+" target="_blank"><img src="http://img.youtube.com/vi/mmCNiFiSafk/0.jpg" 
 alt="MuJoCo" width="240" height="180" border="10" /></a>
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=iI7A0N3ov0U
-" target="_blank"><img src="http://img.youtube.com/vi/iI7A0N3ov0U/0.jpg" 
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=cfvtmi2TlyM
+" target="_blank"><img src="http://img.youtube.com/vi/cfvtmi2TlyM/0.jpg" 
 alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
 
 ## Conclusion
