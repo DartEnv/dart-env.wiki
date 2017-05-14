@@ -29,6 +29,7 @@ For each environment, we trained five policies with different random seeds and p
 | Reacher   | 500             | 25000          |
 | 2D walker | 500             | 50000          |
 
+The scripts for running the comparison experiments can be found <a href="https://drive.google.com/drive/folders/0B6mT0Po3l_H3ZUwzUkx6dFdCdTQ?usp=sharing">here</a>.
 
 ## Policy transfer across physics engines
 
