@@ -10,7 +10,7 @@ We created four DART environments that closely match those MuJoCo environments f
 
 ## Comparison of policy performance
 
-This table compares the average and variance of the reward (over 10 trials) between DART and MuJoCo. We used TRPO [[Schulman et al](https://arxiv.org/abs/1502.05477)] provided by [rllab](https://rllab.readthedocs.io/en/latest/) to train all the examples below.
+This table compares the average and variance of the reward (over 10 trials) between DART and MuJoCo. We used TRPO [[Schulman et al](https://arxiv.org/abs/1502.05477)] provided by [rllab](https://rllab.readthedocs.io/en/latest/) to train all the examples below. The scripts for running all the experiments can be found <a href="https://drive.google.com/drive/folders/0B6mT0Po3l_H3ZUwzUkx6dFdCdTQ?usp=sharing">here</a>.
 
 |           | DART (ave)      | DART (stdev)   | MuJoCo (ave)    | MuJoCo (stdev)  |
 |-----------|-----------------|----------------|-----------------|-----------------|
@@ -29,7 +29,7 @@ For each environment, we trained five policies with different random seeds and p
 | Reacher   | 500             | 25000          |
 | 2D walker | 500             | 50000          |
 
-The scripts for running the comparison experiments can be found <a href="https://drive.google.com/drive/folders/0B6mT0Po3l_H3ZUwzUkx6dFdCdTQ?usp=sharing">here</a>.
+
 
 ## Policy transfer across physics engines
 
