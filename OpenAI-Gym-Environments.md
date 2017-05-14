@@ -103,17 +103,17 @@ To test the transferability in a better matched environment, we created a 3D rea
 
 A DART policy (left) tested on MuJoCo (right):
 
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=ical23VTWVc
-" target="_blank"><img src="http://img.youtube.com/vi/ical23VTWVc/0.jpg" 
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=YZXomebQb3s
+" target="_blank"><img src="http://img.youtube.com/vi/YZXomebQb3s/0.jpg" 
 alt="DART" width="240" height="180" border="10" /></a>
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=BLda94tUkp0
-" target="_blank"><img src="http://img.youtube.com/vi/BLda94tUkp0/0.jpg" 
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=y1Cmj6Fs2CI
+" target="_blank"><img src="http://img.youtube.com/vi/y1Cmj6Fs2CI/0.jpg" 
 alt="DART->MuJoCo" width="240" height="180" border="10" /></a>
 
 A MuJoCo policy (left) tested on DART (right):
 
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=BkhSKqc8vSA
-" target="_blank"><img src="http://img.youtube.com/vi/BkhSKqc8vSA/0.jpg" 
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=cmbuwf9Ydys
+" target="_blank"><img src="http://img.youtube.com/vi/cmbuwf9Ydys/0.jpg" 
 alt="MuJoCo" width="240" height="180" border="10" /></a>
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=gjRmdJU7CUw
 " target="_blank"><img src="http://img.youtube.com/vi/gjRmdJU7CUw/0.jpg" 
