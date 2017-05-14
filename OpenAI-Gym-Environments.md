@@ -141,14 +141,25 @@ alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
 
 The policies in both environments learned to "walk" primarily using the ankles. Similar to the hopper example, the differences in contact modeling are likely to be the culprit of the failure in policy transfer. 
 
-So what if we don't allow the policy to use large ankle torques? By simply lowering the strength of the ankle joints, we were able to learn a policy that "walks" instead of "hops". More interestingly, this policy we trained on DART can now transfer to MuJoCo successfully! This result seems to be consistent with our intuition that walking is a more robust form of locomotion than hopping. 
+So what if we tune the training regime to encourage a 'walking' policy? By simply lowering the strength of the ankle joints and adding a penalty term for the knee joint being straight to the cost function, we were able to learn a policy that "walks" instead of "hops". More interestingly, such policies can transfer much better between the two simulators! This result seems to be consistent with our intuition that walking is a more robust form of locomotion than hopping. 
 
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=gpxGozoVoDk
-" target="_blank"><img src="http://img.youtube.com/vi/gpxGozoVoDk/0.jpg" 
+A DART policy (left) tested on MuJoCo (right):
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=Ebjv9lfSK6g
+" target="_blank"><img src="http://img.youtube.com/vi/Ebjv9lfSK6g/0.jpg" 
 alt="DART" width="240" height="180" border="10" /></a>
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=c0myv7_7vHQ
-" target="_blank"><img src="http://img.youtube.com/vi/c0myv7_7vHQ/0.jpg" 
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=fALG94HCH_Q
+" target="_blank"><img src="http://img.youtube.com/vi/fALG94HCH_Q/0.jpg" 
 alt="DART->MuJoCo" width="240" height="180" border="10" /></a>
+
+A MuJoCo policy (left) tested on DART (right):
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=QiLcR7DRVCk
+" target="_blank"><img src="http://img.youtube.com/vi/QiLcR7DRVCk/0.jpg" 
+alt="MuJoCo" width="240" height="180" border="10" /></a>
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=GUkGdC8z3k4
+" target="_blank"><img src="http://img.youtube.com/vi/GUkGdC8z3k4/0.jpg" 
+alt="MuJoCo->DART" width="240" height="180" border="10" /></a>
 
 ## Conclusion
 In conclusion, there is really no surprise in the results of the experiments described above. When the task does not involve constraint solving or joint armature, DART and MuJoCo achieve the same result in terms of policy learning. For contact-rich tasks like the hopper and the walker, we were not able to learn policies robust enough to succeed in a different environments using TRPO. However, with some minor changes like reducing the ankle strength in the walker case, we showed that more robust policy can be learned and transferred. We conclude that, first, DART is a reasonable alternative physics engine to MuJoCo, and second, it is possible to learn a policy that is transferrable between two different physics engines. For researchers interested in transferring a policy from simulation to the real world, we hope that DART provides a good initial step toward the goal of closing the "reality gap".
