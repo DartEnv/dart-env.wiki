@@ -2,7 +2,7 @@
 
 Tested for Python3 on Ubuntu 14.04, OSX 10.11 and OSX 10.12.
 
-##Installation
+## Installation
 
 1.Download and install Anaconda for Python 3.6 from: https://www.continuum.io/downloads
 
@@ -31,7 +31,7 @@ Tested for Python3 on Ubuntu 14.04, OSX 10.11 and OSX 10.12.
     cd DartEnv/examples/agents
     python dart_agent.py 
 
-##Note for OSX
+## Note for OSX
 
 1. In step 5 during installation of pydart2: 
 In setup.py, add CXX_FLAGS += '-stdlib=libc++ '  after the line, CXX_FLAGS += '-framework GLUT '. Change the command to MACOSX_DEPLOYMENT_TARGET=10.12 python setup.py develop.
