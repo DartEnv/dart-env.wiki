@@ -19,7 +19,11 @@ You can choose to install <a href="http://dartsim.github.io/">Dart</a> and <a hr
     sudo apt-get update
     sudo apt-get install libdart6-all-dev
 
-For python2:
+Note for Ubuntu 14.04 Trusty:
+
+To correctly handle collision for capsule shape, ODE(Open Dynamics Engine) is required. However, currently, libode-dev seems to be broken on Trusty if installed from apt-get. To use capsule shape, please go to <a href="https://sourceforge.net/projects/opende/files//">ODE download</a> for installing ODE from source and then go to <a href="http://dartsim.github.io/">Dart</a> for installing Dart from source. 
+
+To install PyDart2 for python2:
 
     sudo apt install python-pip
     pip install numpy
@@ -34,6 +38,7 @@ For python3:
     pip3 install PyOpenGL PyOpenGL_accelerate
     sudo apt-get install swig python3-pyqt5 python3-pyqt5.qtopengl
     sudo pip3 install pydart2
+
 
 
 ### Install
