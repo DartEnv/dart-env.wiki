@@ -71,6 +71,9 @@ For python3:
 
 Please find the detailed installation instruction of using <a href="https://github.com/openai/rllab">Rllab</a> to learn DartEnv in the <a href="https://github.com/VincentYu68/dart-env/wiki">wiki</a> page.
 
+### Use Dart as separate codebase from OpenAI Gym
+
+Here's a repo created by Benjamin Chasnov that separates out the dart environments from gym: https://github.com/bchasnov/gym-dart.
 
 ### Example
 
