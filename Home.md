@@ -5,6 +5,11 @@ Openai Gym with Dart support
 
 **DartEnv** provides 3D multi-body simulation environments based on the <a href="https://github.com/openai/gym">**openai gym**</a> environment. The physics simulation is carried out by <a href="http://dartsim.github.io/">Dart</a> and <a href="http://pydart2.readthedocs.io/en/latest/">PyDart2</a>, which is a python binding for Dart.
 
+### Use Dart as separate codebase from OpenAI Gym
+
+Here's a repo created by Benjamin Chasnov that separates out the dart environments from gym: https://github.com/DartEnv/gym-dart.
+
+
 ### Requirements
 
 You need to install these packages first:
@@ -70,10 +75,6 @@ For python3:
     pip3 install -e .[dart]
 
 Please find the detailed installation instruction of using <a href="https://github.com/openai/rllab">Rllab</a> to learn DartEnv in the <a href="https://github.com/VincentYu68/dart-env/wiki">wiki</a> page.
-
-### Use Dart as separate codebase from OpenAI Gym
-
-Here's a repo created by Benjamin Chasnov that separates out the dart environments from gym: https://github.com/bchasnov/gym-dart.
 
 ### Example
 
