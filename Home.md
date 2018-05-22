@@ -87,6 +87,7 @@ After installation, you can run DartEnv using the same API as openai gym. One ex
         observation, reward, done, envinfo = env.step(env.action_space.sample())
         env.render()
 
+You should be able to see a single-legged robot moving randomly for 100 steps. Now it's ready to be trained to move forward!
 
 
 
