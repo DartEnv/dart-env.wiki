@@ -52,9 +52,7 @@ If installing pydart2 from pip doesn't work, try installing it from source code:
     cd pydart
     python setup.py build build_ext
     python setup.py develop
-
-After installing *from source*, you need to add the pydart2 path to the environment variable:
-
+    # add pydart2 path to PYTHONPATH
     export PYTHONPATH='PATH_TO_PYDART2':$PYTHONPATH
 
 
