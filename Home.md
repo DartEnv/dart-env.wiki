@@ -44,7 +44,7 @@ For python3:
     sudo apt-get install swig python3-pyqt5 python3-pyqt5.qtopengl
     sudo pip3 install pydart2
 
-Note:
+**Note:**
 
 If installing pydart2 from pip doesn't work, try installing it from source code:
 
@@ -53,7 +53,7 @@ If installing pydart2 from pip doesn't work, try installing it from source code:
     python setup.py build build_ext
     python setup.py develop
 
-After installing, you may need to add the pydart2 path to the environment variable:
+After installing *from source*, you need to add the pydart2 path to the environment variable:
 
     export PYTHONPATH='PATH_TO_PYDART2':$PYTHONPATH
 
