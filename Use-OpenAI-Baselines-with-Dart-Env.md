@@ -36,5 +36,20 @@ Anaconda manages various things including virtual environments, packages, notebo
 
 ## Install OpenAI Baselines
 
-Detailed instructions can be found in the original repository of <a href="https://github.com/openai/baselines">Baselines</a>
+Detailed instructions can be found in the original repository of <a href="https://github.com/openai/baselines">Baselines</a>. Here we list the key command line commands:
+
+# Prerequisite for Mac OSX
+
+    brew install cmake openmpi
+
+# Prerequisite for Ubuntu
+
+    sudo apt-get update && sudo apt-get install cmake libopenmpi-dev python3-dev zlib1g-dev
+
+# Download and install OpenAI Baselines
+
+    git clone https://github.com/openai/baselines.git
+    cd baselines
+    pip install -e .
+
 
