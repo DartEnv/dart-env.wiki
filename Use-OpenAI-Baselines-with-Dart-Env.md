@@ -36,5 +36,5 @@ Anaconda manages various things including virtual environments, packages, notebo
 
 ## Install OpenAI Baselines
 
-Detailed instructions can be found in the original repository of <\a href https://github.com/openai/baselines>Baselines<\a>
+Detailed instructions can be found in the original repository of <a href https://github.com/openai/baselines>Baselines</a>
 
