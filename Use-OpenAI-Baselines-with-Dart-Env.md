@@ -122,4 +122,5 @@ def callback(localv, globalv):
     callback=callback
 ```
 
+Run the training code above again, this time you will find that in the data directory, a folder named *ppo_DartHopper-v1_results* has created. You can find the learning progress in *progress.csv*, and policy files at different learning iterations as *policy_params_ITER.pkl*, where ITER is the iteration number.
 
