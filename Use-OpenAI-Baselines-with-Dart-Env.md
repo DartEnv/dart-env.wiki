@@ -176,3 +176,21 @@ Assuming that you named the file **test_policy.py** and put it under baselines d
 ```
 
 You should be able to see the hopper hopping forward. <a href="https://www.youtube.com/watch?v=yR2Jyak8Zm8">Here</a> is a video of what it might look like (with different camera angle).
+
+
+## Note: 
+
+If you see error similar to the following:
+
+```bash
+*** An error occurred in MPI_Init_thread
+*** on a NULL communicator
+*** MPI_ERRORS_ARE_FATAL (processes in this communicator will now abort,
+***    and potentially your MPI job)
+```
+
+try running:
+
+```bash
+    pip install mpi4py==2.0.0
+```
