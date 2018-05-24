@@ -44,6 +44,10 @@ Anaconda manages various things including virtual environments, packages, notebo
     source activate ENV_NAME
 ```
 
+## Install Dart Env
+
+Please refer to https://github.com/DartEnv/dart-env/wiki for instructions on installing Dart Env.
+
 ## Install OpenAI Baselines
 
 Detailed instructions can be found in the original repository of <a href="https://github.com/openai/baselines">Baselines</a>. Here we list the key command line commands:
@@ -67,4 +71,24 @@ Detailed instructions can be found in the original repository of <a href="https:
     cd baselines
     pip install -e .
 ```
+
+## Example: train a single-legged robot to hop forward
+
+Here's an example of using Baselines to train one of the envs in DartEnv, DartHopper-v1:
+
+```bash
+    cd BASELINES_DIRECTORY
+    mpirun -np 2 python -m baselines.ppo1.run_mujoco --env DartHopper-v1 --seed 1
+```
+
+You will see the training progressing in command line outputs, with EpRewMean (mean total reward) growing to 2k+. However, it by default does not save out anything so you won't be able to check the learning curve or replay the policy after training.
+
+There are potentially many ways to save out data from the training, here's one of them that I implemented:
+
+1. Modify <a href="https://github.com/openai/baselines/blob/master/baselines/ppo1/run_mujoco.py#L25">run_mujoco.py line 25</a> to something like:
+
+```python
+logger.configure('data/ppo_DartHopper-v1_results')
+```
+
 
