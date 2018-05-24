@@ -6,7 +6,7 @@ Tested for Python3 on Ubuntu 14.04, OSX 10.12.
 
 For better managing the python packages, it is recommended to use virtual environments either through virtualenv or anaconda.
 
-# virtualenv
+### virtualenv
 
 1. Install virtual env via:
 
@@ -20,7 +20,7 @@ For better managing the python packages, it is recommended to use virtual enviro
 
     . /path/to/venv/bin/activate
 
-# anaconda
+### anaconda
 
 Anaconda manages various things including virtual environments, packages, notebooks, etc. However, it may have conflicts with homebrew on mac osx. So use with caution when you are trying to install both anaconda and homebrew. To setup virtual envs with anaconda, use the following steps:
 
@@ -38,15 +38,15 @@ Anaconda manages various things including virtual environments, packages, notebo
 
 Detailed instructions can be found in the original repository of <a href="https://github.com/openai/baselines">Baselines</a>. Here we list the key command line commands:
 
-# Prerequisite for Mac OSX
+### Prerequisite for Mac OSX
 
     brew install cmake openmpi
 
-# Prerequisite for Ubuntu
+### Prerequisite for Ubuntu
 
     sudo apt-get update && sudo apt-get install cmake libopenmpi-dev python3-dev zlib1g-dev
 
-# Download and install OpenAI Baselines
+### Download and install OpenAI Baselines
 
     git clone https://github.com/openai/baselines.git
     cd baselines
