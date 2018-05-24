@@ -124,3 +124,55 @@ def callback(localv, globalv):
 
 Run the training code above again, this time you will find that in the data directory, a folder named *ppo_DartHopper-v1_results* has created. You can find the learning progress in *progress.csv*, and policy files at different learning iterations as *policy_params_ITER.pkl*, where ITER is the iteration number.
 
+Finally, to visualize the policy controlling the simulated robot, first create a new file for the testing code, then copy the following code into the file:
+
+```python
+import gym, sys, joblib, numpy as np, tensorflow as tf
+from baselines.common import set_global_seeds, tf_util as U
+from baselines.ppo1 import mlp_policy
+
+if __name__ == '__main__':
+    env = gym.make(sys.argv[1])
+    if hasattr(env.env, 'disableViewer'):
+        env.env.disableViewer = False
+
+    sess = tf.InteractiveSession()
+
+    policy = None
+    if len(sys.argv) > 2:
+        policy_params = joblib.load(sys.argv[2])
+        policy = mlp_policy.MlpPolicy(name="pi", ob_space=env.observation_space, ac_space=env.action_space, hid_size=64, num_hid_layers=2)
+        U.initialize()
+        cur_scope = policy.get_variables()[0].name[0:policy.get_variables()[0].name.find('/')]
+        orig_scope = list(policy_params.keys())[0][0:list(policy_params.keys())[0].find('/')]
+        vars = policy.get_variables()
+        for i in range(len(policy.get_variables())):
+            assign_op = policy.get_variables()[i].assign(policy_params[policy.get_variables()[i].name.replace(cur_scope, orig_scope, 1)])
+            sess.run(assign_op)
+
+    traj_num, rew, ct, d = 1, 0, 0, False
+    o = env.reset()
+    while ct < traj_num:
+        if policy is not None:
+            ac, vpred = policy.act(False, o)
+            act = ac
+        else:
+            act = env.action_space.sample()
+        o, r, d, env_info = env.step(act)
+        rew += r
+        env.render()
+        if d:
+            step = 0
+            ct += 1
+            print('reward: ', rew)
+            o=env.reset()
+    print('avg rew ', rew / traj_num)
+```
+
+Assuming that you named the file **test_policy.py** and put it under baselines directory, you can then run the following commands to visualize the hopper policy you just trained:
+
+```bash
+    python test_policy.py DartHopper-v1 data/ppo_DartHopper-v1_results/policy_params.pkl
+```
+
+You should be able to see the hopper hopping forward. <a href="https://www.youtube.com/watch?v=yR2Jyak8Zm8">Here</a> is a video of what it might look like (with different camera angle).
