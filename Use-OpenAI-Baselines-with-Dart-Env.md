@@ -85,10 +85,41 @@ You will see the training progressing in command line outputs, with EpRewMean (m
 
 There are potentially many ways to save out data from the training, here's one of them that I implemented:
 
-1. Modify <a href="https://github.com/openai/baselines/blob/master/baselines/ppo1/run_mujoco.py#L25">run_mujoco.py line 25</a> to something like:
+1. install joblib:
 
 ```python
-logger.configure('data/ppo_DartHopper-v1_results')
+    pip install joblib
+```
+
+2. Modify <a href="https://github.com/openai/baselines/blob/master/baselines/ppo1/run_mujoco.py#L25">run_mujoco.py line 25</a> to something like:
+
+```python
+    logger.configure('data/ppo_DartHopper-v1_results')
+```
+
+This creates the directory to which the results will be written.
+
+3. Copy the following code to run_Mujoco.py:
+
+```python
+
+def callback(localv, globalv):
+    import joblib
+    if localv['iters_so_far'] % 10 != 0:
+        return
+    save_dict = {}
+    variables = localv['pi'].get_variables()
+    for i in range(len(variables)):
+        cur_val = variables[i].eval()
+        save_dict[variables[i].name] = cur_val
+    joblib.dump(save_dict, logger.get_dir()+'/policy_params_'+str(localv['iters_so_far'])+'.pkl', compress=True)
+    joblib.dump(save_dict, logger.get_dir() + '/policy_params' + '.pkl', compress=True)
+```
+
+4. In <a href="https://github.com/openai/baselines/blob/master/baselines/ppo1/run_mujoco.py#L14-L20">pposgd_simple.learn()</a>, pass in an additional argument:
+
+```python
+    callback=callback
 ```
 
 
