@@ -10,15 +10,21 @@ For better managing the python packages, it is recommended to use virtual enviro
 
 1. Install virtual env via:
 
+```bash
     pip install virtualenv
+```
 
 2. Create a virtual environment:
 
+```bash
     virtualenv /path/to/venv --python=python3
+```
 
 3. Activate the virtual environment:
 
+```bash
     . /path/to/venv/bin/activate
+```
 
 ### anaconda
 
@@ -28,11 +34,15 @@ Anaconda manages various things including virtual environments, packages, notebo
 
 2.Create virtual environment:
 
+```bash
     conda create -name ENV_NAME python=3.6
+```
 
 3.Activate the virtual environment:
 
+```bash
     source activate ENV_NAME
+```
 
 ## Install OpenAI Baselines
 
@@ -40,16 +50,21 @@ Detailed instructions can be found in the original repository of <a href="https:
 
 ### Prerequisite for Mac OSX
 
+```bash
     brew install cmake openmpi
+```
 
 ### Prerequisite for Ubuntu
 
+```bash
     sudo apt-get update && sudo apt-get install cmake libopenmpi-dev python3-dev zlib1g-dev
+```
 
 ### Download and install OpenAI Baselines
 
+```bash
     git clone https://github.com/openai/baselines.git
     cd baselines
     pip install -e .
-
+```
 
