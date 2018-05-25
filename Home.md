@@ -20,7 +20,7 @@ Here's a repo created by Benjamin Chasnov that separates out the dart environmen
     brew cask install xquartz
     brew install dartsim --only-dependencies
     brew install cmake
-    brew install ode --enable-double-precision
+    brew install ode
 ```
 
 #### Prerequisites for Ubuntu
