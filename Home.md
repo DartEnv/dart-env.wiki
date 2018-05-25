@@ -60,27 +60,23 @@ To correctly handle collision for capsule shape, ODE(Open Dynamics Engine) is re
     conda install pyqt=5
     git clone https://github.com/sehoonha/pydart2.git
     cd pydart2
-    Modify setup.py: add a space before -framework Cocoa; add add CXX_FLAGS += '-stdlib=libc++ ' after the line, CXX_FLAGS += '-framework GLUT ‘ (this is a temporary issue and should not be needed soon)
+    Modify setup.py: add a space before -framework Cocoa; add add CXX_FLAGS += '-stdlib=libc++ ' after the line, CXX_FLAGS += '-framework GLUT ' (this is a temporary issue and should not be needed soon)
     python setup.py build build_ext
     python setup.py develop
     export PYTHONPATH=PATH_TO_PYDART2:$PYTHONPATH
 ```
 
+Use **python3** instead of **python** if you plan to use python3.
+
 ### 3. Install Dart Env
 
 The installation is similar to <a href="https://github.com/openai/gym">**openai gym**</a>. To install, simply do 
-
-For python2:
 
     git clone https://github.com/VincentYu68/dart-env.git
     cd dart-env
     pip install -e .[dart]
 
-For python3:
-
-    git clone https://github.com/VincentYu68/dart-env.git
-    cd dart-env
-    pip3 install -e .[dart]
+Use **pip3** instead of **pip** if you plan to use python3.
 
 ## Example
 
