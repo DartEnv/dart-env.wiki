@@ -91,34 +91,12 @@ try running:
 
 ## Example: train a single-legged robot to hop forward
 
-Here's an example of using Baselines to train one of the envs in DartEnv, DartHopper-v1:
-
-```bash
-    cd BASELINES_DIRECTORY
-    mpirun -np 2 python -m baselines.ppo1.run_mujoco --env DartHopper-v1 --seed 1
-```
-
-You will see the training progressing in command line outputs, with EpRewMean (mean total reward) growing to 2k+. However, it by default does not save out anything so you won't be able to check the learning curve or replay the policy after training.
-
-There are potentially many ways to save out data from the training, here's one of them that I implemented:
-
-1. install joblib:
+To perform training, first create a new file under the baselines root directory, say we name it run_dart.py. Then copy the following code into the file:
 
 ```python
-    pip install joblib
-```
-
-2. Modify <a href="https://github.com/openai/baselines/blob/master/baselines/ppo1/run_mujoco.py#L25">run_mujoco.py line 25</a> to something like:
-
-```python
-    logger.configure('data/ppo_DartHopper-v1_results')
-```
-
-This creates the directory to which the results will be written.
-
-3. Copy the following code to run_Mujoco.py:
-
-```python
+from baselines.common.cmd_util import make_mujoco_env, mujoco_arg_parser
+from baselines.common import tf_util as U
+from baselines import logger
 
 def callback(localv, globalv):
     import joblib
@@ -131,15 +109,39 @@ def callback(localv, globalv):
         save_dict[variables[i].name] = cur_val
     joblib.dump(save_dict, logger.get_dir()+'/policy_params_'+str(localv['iters_so_far'])+'.pkl', compress=True)
     joblib.dump(save_dict, logger.get_dir() + '/policy_params' + '.pkl', compress=True)
+
+def train(env_id, num_timesteps, seed):
+    from baselines.ppo1 import mlp_policy, pposgd_simple
+    U.make_session(num_cpu=1).__enter__()
+    def policy_fn(name, ob_space, ac_space):
+        return mlp_policy.MlpPolicy(name=name, ob_space=ob_space, ac_space=ac_space,
+            hid_size=64, num_hid_layers=2)
+    env = make_mujoco_env(env_id, seed)
+    pposgd_simple.learn(env, policy_fn,
+            max_timesteps=num_timesteps,
+            timesteps_per_actorbatch=4000,
+            clip_param=0.2, entcoeff=0.0,
+            optim_epochs=10, optim_stepsize=3e-4, optim_batchsize=64,
+            gamma=0.99, lam=0.95, schedule='linear',callback=callback,
+        )
+    env.close()
+
+def main():
+    args = mujoco_arg_parser().parse_args()
+    logger.configure('data/ppo_'+args.env+'_results')
+    train(args.env, num_timesteps=args.num_timesteps, seed=args.seed)
+
+if __name__ == '__main__':
+    main()
 ```
 
-4. In <a href="https://github.com/openai/baselines/blob/master/baselines/ppo1/run_mujoco.py#L14-L20">pposgd_simple.learn()</a>, pass in an additional argument:
+Then run:
 
-```python
-    callback=callback
+```bash
+    mpirun -np 2 python run_dart.py --env DartHopper-v1 --seed 0
 ```
 
-Run the training code above again, this time you will find that in the data directory, a folder named *ppo_DartHopper-v1_results* has created. You can find the learning progress in *progress.csv*, and policy files at different learning iterations as *policy_params_ITER.pkl*, where ITER is the iteration number.
+You should find a folder named *ppo_DartHopper-v1_results* inside the data folder. You can find the learning progress in *progress.csv*, and policy files at different learning iterations as *policy_params_ITER.pkl*, where ITER is the iteration number. For this example, it should be able to get 2k+ total reward (EpRewMean) at the end of the training. 
 
 Finally, to visualize the policy controlling the simulated robot, first create a new file for the testing code, then copy the following code into the file:
 
