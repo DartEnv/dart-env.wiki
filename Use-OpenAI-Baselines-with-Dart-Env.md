@@ -35,7 +35,7 @@ Anaconda manages various things including virtual environments, packages, notebo
 2.Create virtual environment:
 
 ```bash
-    conda create -name ENV_NAME python=3.6
+    conda create --name ENV_NAME python=3.6
 ```
 
 3.Activate the virtual environment:
