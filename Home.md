@@ -1,64 +1,74 @@
 # DartEnv
 Openai Gym with Dart support
 
-### About
+## About
 
 **DartEnv** provides 3D multi-body simulation environments based on the <a href="https://github.com/openai/gym">**openai gym**</a> environment. The physics simulation is carried out by <a href="http://dartsim.github.io/">Dart</a> and <a href="http://pydart2.readthedocs.io/en/latest/">PyDart2</a>, which is a python binding for Dart.
 
-### Use Dart as separate codebase from OpenAI Gym
+## Use DartEnv as separate codebase from OpenAI Gym
 
-Here's a repo created by Benjamin Chasnov that separates out the dart environments from gym: https://github.com/DartEnv/gym-dart.
+Here's a repo created by Benjamin Chasnov that separates out the dart environments from gym: https://github.com/DartEnv/gym-dart. You may find this helpful if you have already installed gym.
 
+## Installation:
 
-### Requirements
+### 1. Install <a href="http://dartsim.github.io/">Dart</a>
 
-You need to install these packages first:
+#### Prerequisites For Mac OSX
 
-<a href="http://dartsim.github.io/">Dart</a>
+```bash
+    /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+    brew cask install xquartz
+    brew install dartsim --only-dependencies
+    brew install cmake
+    brew install ode --enable-double-precision
+```
 
-<a href="http://pydart2.readthedocs.io/en/latest/">PyDart2</a>
+#### Prerequisites for Ubuntu
 
-You can choose to install <a href="http://dartsim.github.io/">Dart</a> and <a href="http://pydart2.readthedocs.io/en/latest/">PyDart2</a> in a quick way:
-
-    sudo apt-add-repository ppa:dartsim
-    sudo apt-get update
-    sudo apt-get install libdart6-all-dev
+```bash
+    sudo apt-get install build-essential cmake pkg-config git
+    sudo apt-get install libeigen3-dev libassimp-dev libccd-dev libfcl-dev libboost-regex-dev libboost-system-dev
+    sudo apt-get install libopenscenegraph-dev
+    sudo apt-get install libbullet-dev
+    sudo apt-get install libnlopt-dev
+    sudo apt-get install libxi-dev libxmu-dev freeglut3-dev
+    sudo apt-get install libode-dev
+```
 
 Note for Ubuntu 14.04 Trusty:
 
-To correctly handle collision for capsule shape, ODE(Open Dynamics Engine) is required. However, currently, libode-dev seems to be broken on Trusty if installed from apt-get. To use capsule shape, please go to <a href="https://sourceforge.net/projects/opende/files//">ODE download</a> for installing ODE from source and then go to <a href="http://dartsim.github.io/">Dart</a> for installing Dart from source. 
+To correctly handle collision for capsule shape, ODE(Open Dynamics Engine) is required. However, currently, libode-dev seems to be broken on Trusty if installed from apt-get. To use capsule shape, please go to <a href="https://sourceforge.net/projects/opende/files//">ODE download</a> for installing ODE from source. 
 
-To install PyDart2 for python2:
+#### Download and install Dart
 
-    sudo apt install python-pip
-    pip install numpy
-    pip install PyOpenGL PyOpenGL_accelerate
-    sudo apt-get install swig python-pyqt5 python-pyqt5.qtopengl
-    sudo pip install pydart2
+```bash
+    git clone git://github.com/dartsim/dart.git
+    cd dart
+    git checkout tags/v6.4.0
+    mkdir build
+    cd build
+    cmake ..
+    make -j4
+    sudo make install
+```
+### 2. Install <a href="http://pydart2.readthedocs.io/en/latest/">PyDart2</a>
 
-For python3:
+**Note**: If you plan to use virtual environment such as virtualenv or anaconda, which is recommended, you should setup the virtual environment first before installing pydart2 to make sure pydart2 is installed into the desired location.
 
-    sudo apt install python3-pip
-    pip3 install numpy
-    pip3 install PyOpenGL PyOpenGL_accelerate
-    sudo apt-get install swig python3-pyqt5 python3-pyqt5.qtopengl
-    sudo pip3 install pydart2
-
-**Note:**
-
-If installing pydart2 from pip doesn't work, try installing it from source code:
-
+```bash
+    conda install swig
+    conda install pyqt=5
     git clone https://github.com/sehoonha/pydart2.git
-    cd pydart
+    cd pydart2
+    Modify setup.py: add a space before -framework Cocoa; add add CXX_FLAGS += '-stdlib=libc++ ' after the line, CXX_FLAGS += '-framework GLUT ‘ (this is a temporary issue and should not be needed soon)
     python setup.py build build_ext
     python setup.py develop
-    # add pydart2 path to PYTHONPATH
-    export PYTHONPATH='PATH_TO_PYDART2':$PYTHONPATH
+    export PYTHONPATH=PATH_TO_PYDART2:$PYTHONPATH
+```
 
+### 3. Install Dart Env
 
-### Install
-
-The installation is the same as for <a href="https://github.com/openai/gym">**openai gym**</a>. To install, simply do 
+The installation is similar to <a href="https://github.com/openai/gym">**openai gym**</a>. To install, simply do 
 
 For python2:
 
@@ -71,8 +81,6 @@ For python3:
     git clone https://github.com/VincentYu68/dart-env.git
     cd dart-env
     pip3 install -e .[dart]
-
-Please find the detailed installation instruction of using <a href="https://github.com/openai/rllab">Rllab</a> to learn DartEnv in the <a href="https://github.com/VincentYu68/dart-env/wiki">wiki</a> page.
 
 ### Example
 
