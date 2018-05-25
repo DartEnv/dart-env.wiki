@@ -82,7 +82,7 @@ For python3:
     cd dart-env
     pip3 install -e .[dart]
 
-### Example
+## Example
 
 After installation, you can run DartEnv using the same API as openai gym. One example of running the dart version of the Hopper model is shown below:
 
