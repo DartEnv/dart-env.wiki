@@ -91,7 +91,7 @@ try running:
 
 ## Example: train a single-legged robot to hop forward
 
-To perform training, first create a new file under the baselines root directory, say we name it run_dart.py. Then copy the following code into the file:
+We provide an example of training a single-legged robot to move forward using Proximal Policy Optimization (PPO) algorithm. To perform training, first create a new file under the baselines root directory, say we name it run_dart.py. Then copy the following code into the file:
 
 ```python
 from baselines.common.cmd_util import make_mujoco_env, mujoco_arg_parser
