@@ -60,7 +60,10 @@ To correctly handle collision for capsule shape, ODE(Open Dynamics Engine) is re
     conda install pyqt=5
     git clone https://github.com/sehoonha/pydart2.git
     cd pydart2
+```
     Modify setup.py: add a space before -framework Cocoa; add add CXX_FLAGS += '-stdlib=libc++ ' after the line, CXX_FLAGS += '-framework GLUT ' (this is a temporary issue and should not be needed soon)
+    
+```bash
     python setup.py build build_ext
     python setup.py develop
     export PYTHONPATH=PATH_TO_PYDART2:$PYTHONPATH
