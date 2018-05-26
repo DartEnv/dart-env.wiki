@@ -20,7 +20,7 @@ Here's a repo created by Benjamin Chasnov that separates out the dart environmen
     brew cask install xquartz
     brew install dartsim --only-dependencies
     brew install cmake
-    brew install ode
+    brew install ode # ignore this if it tells you ode has already been installed
 ```
 
 #### Prerequisites for Ubuntu
@@ -32,7 +32,7 @@ Here's a repo created by Benjamin Chasnov that separates out the dart environmen
     sudo apt-get install libbullet-dev
     sudo apt-get install libnlopt-dev
     sudo apt-get install libxi-dev libxmu-dev freeglut3-dev
-    sudo apt-get install libode-dev
+    sudo apt-get install libode-dev # ignore this if it tells you ode has already been installed
 ```
 
 Note for Ubuntu 14.04 Trusty:
