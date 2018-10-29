@@ -30,6 +30,7 @@ Here's a repo created by Benjamin Chasnov that separates out the dart environmen
     sudo apt-get install libeigen3-dev libassimp-dev libccd-dev libfcl-dev libboost-regex-dev libboost-system-dev
     sudo apt-get install libopenscenegraph-dev
     sudo apt-get install libbullet-dev
+    sudo apt-get install liburdfdom-dev
     sudo apt-get install libnlopt-dev
     sudo apt-get install libxi-dev libxmu-dev freeglut3-dev
     sudo apt-get install libode-dev # ignore this if it tells you ode has already been installed
