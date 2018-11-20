@@ -64,9 +64,22 @@ To correctly handle collision for capsule shape, ODE(Open Dynamics Engine) is re
 ```
 
 Modify setup.py: add a space before -framework Cocoa; add add CXX_FLAGS += '-stdlib=libc++ ' after the line, CXX_FLAGS += '-framework GLUT ' (this is a temporary issue and should not be needed soon)
-    
+
+If you are using Xcode 10 on MacOS X Mojave, run the following line:
+
+```
+MACOSX_DEPLOYMENT_TARGET=10.9 python setup.py build build_ext
+```
+
+otherwise:
+
+```
+python setup.py build build_ext
+```
+
+And then:
+
 ```bash
-    python setup.py build build_ext
     python setup.py develop
     export PYTHONPATH=PATH_TO_PYDART2:$PYTHONPATH
 ```
