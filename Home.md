@@ -45,7 +45,7 @@ To correctly handle collision for capsule shape, ODE(Open Dynamics Engine) is re
 ```bash
     git clone git://github.com/dartsim/dart.git
     cd dart
-    git checkout tags/v6.4.0
+    git checkout tags/v6.3.0
     mkdir build
     cd build
     cmake ..
